@@ -64,7 +64,7 @@ export async function createTeam(input: unknown) {
     throw badRequest('Members must be valid user IDs');
   }
 
-  const memberIds = [...new Set(members as string[])];
+  const memberIds = [...new Set((members as string[]).map((member) => member.toLowerCase()))];
   if (memberIds.length > 0) {
     const memberCount = await User.countDocuments({ _id: { $in: memberIds } });
     if (memberCount !== memberIds.length) throw badRequest('One or more members do not exist');
