@@ -29,16 +29,14 @@ OctoFit Tracker is a three-tier application for a school fitness program. The st
 ## Implementation decisions
 
 Record your plan here before editing code.
-
-- Presentation tier decision: Add a shared API client in octofit-tracker/frontend/src/ that calls relative /api paths. Build routed views for activities, teams, leaderboard and workout suggestions. Each view shows loading, empty and error states, and errors use role="alert".
+- Presentation tier decision: Add a shared API client in octofit-tracker/frontend/src/ that calls relative /api paths, served by Vite on port 5173. Build routed views for activities, teams, leaderboard and workout suggestions, each with loading, empty and error states, and errors use role="alert".
 - Logic tier decision: Implement the Express and TypeScript routes in octofit-tracker/backend/src/ under /api/* on port 8000. Invalid input returns 4xx instead of the current 501.
 - Data tier decision: Complete the Mongoose models in octofit-tracker/backend/src/models/ with required fields and validation for users, teams, activities and workouts. Make seed.ts idempotent with representative data. MongoDB runs on port 27017.
 - Activity tracking approach: Validate required references, type, minutes, points and date. Reject invalid input with 4xx.
 - Team management approach: Require a team name and mascot, and default members to an empty list. Reject a missing name with 4xx.
-Leaderboard approach: Aggregate team point totals from valid activity data, so it no longer returns an empty list.
+- Leaderboard approach: Aggregate team point totals from valid activity data, so it no longer returns an empty list.
 - Workout suggestions approach: Recommend workouts from activity patterns, with a matching reason for each suggestion. The frontend requests suggestions for the seeded user.
-- Implementation order: data models and seed, then activities and teams routes, then leaderboard and workout suggestions, then the frontend API client and views.
-
+ 
 ## Test plan
 
 Record the commands you run and what each failure means.
